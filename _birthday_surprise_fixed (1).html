@@ -1,0 +1,90 @@
+index.html<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffe6ef">
+<title>For Akshu 💗</title>
+<style>
+:root{--pink:#f7a9c4;--deep:#bd527c;--ink:#593846;--cream:#fff9fb;--line:#f3dce5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#fff2f6,#ffe2ed 55%,#fff8fb);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+header{text-align:center;padding:52px 18px 30px;position:relative}.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:var(--deep);font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(2.6rem,9vw,5rem);line-height:1.02;margin:14px 0;color:#a83f6c}h1 span{color:#e58baa}.sub{font-size:1.02rem;max-width:560px;margin:0 auto;color:#805b6b}
+main{width:min(920px,calc(100% - 28px));margin:0 auto 60px}.panel{background:#fffdfd;border:1px solid var(--line);border-radius:26px;padding:clamp(18px,4vw,32px);margin:18px 0;box-shadow:0 14px 40px #b94f7612}
+h2{font-family:Georgia,serif;color:#a83f6c;font-size:1.8rem;margin:0 0 8px}.hint{color:#936f7d;margin:0 0 20px;font-size:.94rem}
+.cakes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cake{border:2px solid var(--line);background:#fff8fb;border-radius:18px;padding:15px 8px;cursor:pointer;color:var(--ink);font:inherit;transition:.2s}.cake[aria-pressed=true]{border-color:#df7fa4;background:#fff0f5;box-shadow:0 0 0 3px #f9d5e3}.cake-art{font-size:3.1rem;display:block;margin-bottom:6px}.cake strong{display:block}.cake small{color:#987482}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:999px;padding:13px 20px;background:linear-gradient(100deg,#f3a0bc,#ffd0b6);color:#713d53;font-weight:750;font-size:.95rem;cursor:pointer}.btn.secondary{background:#fff1f6;border:1px solid #f0cada}.btn:focus-visible,.cake:focus-visible,input:focus-visible{outline:3px solid #bd527c;outline-offset:3px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.photo{aspect-ratio:1;border-radius:16px;background:linear-gradient(145deg,#ffe2ec,#fff5f8);display:grid;place-items:center;overflow:hidden;border:1px dashed #e8b8ca;color:#a86b83;text-align:center;padding:8px}.photo img{width:100%;height:100%;object-fit:cover}.photo span{font-size:2rem}.photo small{display:block;font-size:.75rem}
+input[type=file]{max-width:100%;font:inherit;color:#805b6b}
+.letter{font-family:Georgia,serif;font-size:1.1rem;line-height:1.8;background:#fff6f9;border-radius:18px;padding:20px;white-space:pre-line}
+footer{text-align:center;padding:8px 20px 38px;color:#a47789;font-size:.85rem}
+.balloon{position:fixed;bottom:-130px;z-index:5;pointer-events:none;font-size:42px;animation:floatUp 9s linear forwards;filter:drop-shadow(0 5px 5px #9c557522)}
+@keyframes floatUp{to{transform:translateY(-120vh) rotate(12deg);opacity:0}}
+.confetti{position:fixed;top:-15px;width:9px;height:14px;z-index:10;pointer-events:none;animation:fall 3.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+.note{font-size:.82rem;color:#a47789;margin-top:12px}
+@media(max-width:560px){.cakes{grid-template-columns:1fr}.cake{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px}.cake-art{font-size:2.5rem;margin:0;width:55px}.gallery{grid-template-columns:repeat(2,1fr)}header{padding-top:42px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">A little birthday magic</div>
+  <h1>Happy Birthday,<br><span>Akshu</span> 💗</h1>
+  <p class="sub">A tiny corner of the internet, made with lots of love just for you.</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>Pick your birthday cake 🎂</h2>
+    <p class="hint">Choose the cake you would love to celebrate with.</p>
+    <div class="cakes" id="cakes">
+      <button class="cake" aria-pressed="true" data-name="Strawberry Blush"><span class="cake-art">🍰</span><span><strong>Strawberry Blush</strong><small>Soft, sweet & rosy</small></span></button>
+      <button class="cake" aria-pressed="false" data-name="Midnight Chocolate"><span class="cake-art">🍫</span><span><strong>Midnight Chocolate</strong><small>Rich, dark & dreamy</small></span></button>
+      <button class="cake" aria-pressed="false" data-name="Vanilla Gold"><span class="cake-art">🧁</span><span><strong>Vanilla Gold</strong><small>Classic, warm & glowing</small></span></button>
+    </div>
+    <div class="actions"><button class="btn" id="wish">Make a birthday wish ✨</button><button class="btn secondary" id="balloons">Release balloons 🎈</button></div>
+    <p class="note" id="cakeChoice" aria-live="polite">Your cake: Strawberry Blush</p>
+  </section>
+
+  <section class="panel">
+    <h2>Our little memories 📸</h2>
+    <p class="hint">Add your favourite photos. They stay in this browser; they are not uploaded anywhere.</p>
+    <input id="photos" type="file" accept="image/*" multiple aria-label="Choose photos">
+    <div class="gallery" id="gallery" style="margin-top:14px">
+      <div class="photo"><div><span>🌷</span><small>Your photo will appear here</small></div></div>
+      <div class="photo"><div><span>💞</span><small>Add a favourite memory</small></div></div>
+      <div class="photo"><div><span>✨</span><small>Make this page yours</small></div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>A little letter for you 💌</h2>
+    <div class="letter">Dear Akshu,
+
+May your day be full of tiny happy moments, warm hugs from your favourite people, and wishes that come true.
+
+Keep being your wonderful self. You deserve kindness, laughter, new adventures, and all the beautiful things life has to offer.
+
+Happy Birthday! 🎀
+
+With lots of love 💗</div>
+    <div class="actions"><button class="btn secondary" id="music">Play birthday melody ♫</button><button class="btn secondary" id="confetti">More confetti 🎉</button></div>
+    <p class="note">The melody is generated by this page. Tap Play to start; tap again to stop.</p>
+  </section>
+</main>
+<footer>Made with 💗 for Akshu · Birthday memories, wrapped in pink</footer>
+<script>
+const cakeButtons=[...document.querySelectorAll('.cake')];
+cakeButtons.forEach(b=>b.addEventListener('click',()=>{cakeButtons.forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');document.getElementById('cakeChoice').textContent='Your cake: '+b.dataset.name;}));
+function balloons(){const emojis=['🎈','💗','🎈','🎀'];for(let i=0;i<18;i++){const el=document.createElement('div');el.className='balloon';el.textContent=emojis[Math.floor(Math.random()*emojis.length)];el.style.left=Math.random()*100+'vw';el.style.animationDuration=(6+Math.random()*5)+'s';el.style.animationDelay=(Math.random()*1.5)+'s';document.body.append(el);setTimeout(()=>el.remove(),12000)}}
+function confetti(){for(let i=0;i<90;i++){const el=document.createElement('i');el.className='confetti';el.style.left=Math.random()*100+'vw';el.style.background=['#ee8eae','#ffd27e','#c9a6e8','#f5b6c9','#9ed8c3'][i%5];el.style.animationDelay=(Math.random()*1.2)+'s';el.style.transform='rotate('+Math.random()*360+'deg)';document.body.append(el);setTimeout(()=>el.remove(),5000)}}
+document.getElementById('wish').addEventListener('click',()=>{confetti();balloons();document.getElementById('cakeChoice').textContent='Your wish is on its way, Akshu! 💗'});
+document.getElementById('balloons').addEventListener('click',balloons);
+document.getElementById('confetti').addEventListener('click',confetti);
+document.getElementById('photos').addEventListener('change',e=>{const gallery=document.getElementById('gallery');gallery.innerHTML='';[...e.target.files].slice(0,12).forEach(file=>{if(!file.type.startsWith('image/'))return;const url=URL.createObjectURL(file);const box=document.createElement('div');box.className='photo';const img=document.createElement('img');img.src=url;img.alt='Birthday memory';box.append(img);gallery.append(box)});});
+let audioCtx=null,oscillators=[],musicTimer=null,musicOn=false;
+function stopMusic(){if(musicTimer)clearInterval(musicTimer);oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];musicOn=false;document.getElementById('music').textContent='Play birthday melody ♫'}
+function playNote(freq,start,duration){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.09,start+.03);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(start);osc.stop(start+duration+.03);oscillators.push(osc)}
+document.getElementById('music').addEventListener('click',async()=>{if(musicOn){stopMusic();return}audioCtx=new(window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();musicOn=true;document.getElementById('music').textContent='Stop melody ■';const notes=[523.25,523.25,587.33,523.25,698.46,659.25,523.25,523.25,587.33,523.25,783.99,698.46];let i=0;const play=()=>{if(!musicOn)return;playNote(notes[i%notes.length],audioCtx.currentTime,.28);i++};play();musicTimer=setInterval(play,380);setTimeout(()=>{if(musicOn)stopMusic()},12000)});
+</script>
+</body>
+</html>
